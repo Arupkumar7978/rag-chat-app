@@ -1530,10 +1530,6 @@ h3 {
     gap: 6px;
   }
 
-  .chat-header__actions .health-badge {
-    display: none;
-  }
-
   .empty-chat__title {
     font-size: 25px;
   }

@@ -20,7 +20,7 @@ type ChatInputProps = {
 
 export function ChatInput({
   input,
-  fileName,
+  // fileName,
   busy,
   onInputChange,
   onSend,
@@ -68,7 +68,7 @@ export function ChatInput({
             <Button
               type="submit"
               size="icon"
-              disabled={!input.trim() || !fileName || busy}
+              disabled={!input.trim() || busy}
               aria-label="Send message"
             >
               <Send className="icon icon--sm" />
