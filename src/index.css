@@ -1488,7 +1488,13 @@ h3 {
 
 @media (max-width: 767px) {
   .chat-header {
+    justify-content: flex-end;
     padding: 0 12px;
+  }
+
+  .chat-header__identity,
+  .chat-input-hints {
+    display: none;
   }
 
   .chat-header__actions {
