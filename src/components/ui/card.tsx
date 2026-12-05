@@ -1,17 +1,11 @@
 import * as React from "react";
-import { cn } from "../../lib/utils";
+import { cx } from "../../lib/utils";
 export function Card({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
-    <div
-      className={cn(
-        "rounded-xl border bg-card text-card-foreground shadow-sm",
-        className,
-      )}
-      {...props}
-    />
+    <div data-slot="card" className={cx("ui-card", className)} {...props} />
   );
 }
 export function CardHeader({
@@ -20,7 +14,8 @@ export function CardHeader({
 }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("flex flex-col space-y-1.5 p-6", className)}
+      data-slot="card-header"
+      className={cx("ui-card-header", className)}
       {...props}
     />
   );
@@ -31,7 +26,8 @@ export function CardTitle({
 }: React.HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("font-semibold leading-none tracking-tight", className)}
+      data-slot="card-title"
+      className={cx("ui-card-title", className)}
       {...props}
     />
   );
@@ -40,5 +36,11 @@ export function CardContent({
   className,
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("p-6 pt-0", className)} {...props} />;
+  return (
+    <div
+      data-slot="card-content"
+      className={cx("ui-card-content", className)}
+      {...props}
+    />
+  );
 }

@@ -1,54 +1,75 @@
-import { useCallback, useState } from "react";
+import { useState } from "react";
 import { BookOpen, ChevronDown } from "lucide-react";
 import type { Source } from "../types/api";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./ui/collapsible";
+import { Card } from "./ui/card";
 
 type MessageSourcesProps = {
   sources: Source[];
 };
 
+type SourceCitationProps = {
+  label?: string;
+  source?: Source;
+  sourceId: string;
+};
+
+// Displays citation metadata for an inline source reference.
+export function SourceCitation({
+  label,
+  source,
+  sourceId,
+}: SourceCitationProps) {
+  const sourceName = source?.source.split("/").pop() ?? "Source unavailable";
+  const title = source
+    ? `${sourceName} · Page ${source.page}`
+    : `Source ${sourceId} unavailable`;
+
+  return (
+    <span className="message-source-citation" title={title} aria-label={title}>
+      {label || `[${sourceId}]`}
+    </span>
+  );
+}
+
 // Displays assistant citations in a collapsible list.
 export function MessageSources({ sources }: MessageSourcesProps) {
   const [isExpanded, setIsExpanded] = useState(false);
 
-  const toggleExpanded = useCallback(() => {
-    setIsExpanded((expanded) => !expanded);
-  }, []);
-
   return (
-    <div className="mt-4 border-t pt-3">
-      <button
-        className="flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground"
-        onClick={toggleExpanded}
-        aria-expanded={isExpanded}
-      >
-        <BookOpen className="h-3.5 w-3.5" />
+    <Collapsible
+      open={isExpanded}
+      onOpenChange={setIsExpanded}
+      className="message-sources"
+    >
+      <CollapsibleTrigger className="message-sources__trigger">
+        <BookOpen className="icon icon--xs" />
         {sources.length} source{sources.length === 1 ? "" : "s"}
         <ChevronDown
-          className={`h-3 w-3 transition ${isExpanded ? "rotate-180" : ""}`}
+          className={`icon icon--xs message-sources__chevron ${isExpanded ? "message-sources__chevron--expanded" : ""}`}
         />
-      </button>
+      </CollapsibleTrigger>
       {isExpanded && (
-        <div className="mt-2 space-y-2">
+        <CollapsibleContent className="message-sources__content">
           {sources.map((source, index) => (
-            <div
+            <Card
               key={`${source.chunkId}-${index}`}
-              className="rounded-lg border bg-card/60 p-3 text-xs"
+              className="message-sources__card"
             >
-              <div className="flex items-center justify-between">
-                <span className="font-semibold text-primary">
+              <div className="message-sources__details">
+                <span className="message-sources__citation">
                   {source.source.split("/")[2]}
                 </span>
-                <span className="text-muted-foreground">
-                  Page {source.page}
-                </span>
+                <span className="text-muted">Page {source.page}</span>
               </div>
-              {/* <p className="mt-1 break-all text-muted-foreground">
-                {source.source.split("/")[2]}
-              </p> */}
-            </div>
+            </Card>
           ))}
-        </div>
+        </CollapsibleContent>
       )}
-    </div>
+    </Collapsible>
   );
 }

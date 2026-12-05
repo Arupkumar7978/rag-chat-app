@@ -1,6 +1,8 @@
 # RAG Assistant — React + TypeScript
 
-A Vite React application for PDF ingestion and streaming RAG chat, styled with shadcn/ui conventions and reusable shadcn-style components.
+A Vite React application for PDF ingestion and streaming RAG chat, using shadcn UI primitives with plain CSS styling.
+
+The UI uses Base UI and Radix primitives with shadcn component patterns. It does not use Tailwind CSS.
 
 ## Run locally
 

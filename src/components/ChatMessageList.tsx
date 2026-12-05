@@ -8,7 +8,7 @@ type ChatMessageListProps = {
 // Renders the conversation as individual chat message components.
 export function ChatMessageList({ messages }: ChatMessageListProps) {
   return (
-    <div className="space-y-8">
+    <div className="chat-message-list">
       {messages.map((message) => (
         <ChatMessageItem key={message.id} message={message} />
       ))}

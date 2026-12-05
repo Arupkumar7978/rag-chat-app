@@ -169,7 +169,7 @@ function App() {
   }, [dispatch]);
 
   return (
-    <div className="flex h-screen min-h-[600px] overflow-hidden bg-background">
+    <div className="app-shell">
       <Toaster theme="dark" position="top-right" richColors />
       <UploadDialog
         open={uploadOpen}
@@ -185,7 +185,7 @@ function App() {
         />
       )}
 
-      <main className="flex min-w-0 flex-1 flex-col">
+      <main className="app-main">
         <ChatHeader
           sidebarOpen={sidebarOpen}
           healthCheckPending={healthStatus === "checking"}
@@ -195,14 +195,10 @@ function App() {
           onUpload={openUpload}
         />
 
-        <section className="scrollbar-thin flex-1 overflow-y-auto">
-          <div className="mx-auto flex min-h-full w-full max-w-4xl flex-col px-4 py-8 md:px-8">
+        <section className="conversation-scroll">
+          <div className="conversation-container">
             {messages.length === 0 ? (
-              <EmptyChat
-                fileName={fileName}
-                onUpload={openUpload}
-                onSuggestion={send}
-              />
+              <EmptyChat onSuggestion={send} />
             ) : (
               <ChatMessageList messages={messages} />
             )}

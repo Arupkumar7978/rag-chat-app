@@ -5,6 +5,7 @@ import {
   PanelLeftClose,
 } from "lucide-react";
 import { Button } from "./ui/button";
+import { Badge } from "./ui/badge";
 
 type ChatHeaderProps = {
   sidebarOpen: boolean;
@@ -24,8 +25,8 @@ export function ChatHeader({
   onUpload,
 }: ChatHeaderProps) {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b px-4 md:px-6">
-      <div className="flex items-center gap-3">
+    <header className="chat-header">
+      <div className="chat-header__identity">
         <Button
           size="icon"
           variant="ghost"
@@ -33,20 +34,20 @@ export function ChatHeader({
           aria-label="Toggle sidebar"
         >
           {sidebarOpen ? (
-            <PanelLeftClose className="h-4 w-4" />
+            <PanelLeftClose className="icon icon--sm" />
           ) : (
-            <PanelLeft className="h-4 w-4" />
+            <PanelLeft className="icon icon--sm" />
           )}
         </Button>
         <div>
-          <p className="text-sm font-semibold">New conversation</p>
-          <p className="text-[11px] text-muted-foreground">
+          <p className="chat-header__title">New conversation</p>
+          <p className="text-muted text-muted--small">
             Ask questions about your documents
           </p>
         </div>
       </div>
 
-      <div className="flex items-center gap-2">
+      <div className="chat-header__actions">
         <Button
           size="sm"
           variant="outline"
@@ -54,20 +55,17 @@ export function ChatHeader({
           disabled={healthCheckPending}
         >
           {healthCheckPending && (
-            <LoaderCircle className="h-3.5 w-3.5 animate-spin" />
+            <LoaderCircle className="icon icon--xs is-spinning" />
           )}
           Backend health check
         </Button>
         {healthCheckSucceeded && (
-          <span
-            role="status"
-            className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-[10px] font-medium text-emerald-300"
-          >
+          <Badge variant="outline" role="status" className="health-badge">
             Health: OK
-          </span>
+          </Badge>
         )}
         <Button size="sm" variant="outline" onClick={onUpload}>
-          <Paperclip className="h-3.5 w-3.5" /> Upload PDF
+          <Paperclip className="icon icon--xs" /> Upload PDF
         </Button>
       </div>
     </header>

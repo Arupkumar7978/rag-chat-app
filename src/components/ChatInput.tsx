@@ -7,6 +7,7 @@ import {
 import { Send, StopCircle } from "lucide-react";
 import { Card } from "./ui/card";
 import { Button } from "./ui/button";
+import { Textarea } from "./ui/textarea";
 
 type ChatInputProps = {
   input: string;
@@ -51,17 +52,17 @@ export function ChatInput({
   );
 
   return (
-    <footer className="shrink-0 px-4 pb-5 pt-2 md:px-8">
-      <div className="mx-auto max-w-4xl">
-        <Card className="overflow-hidden border-white/10 bg-card/80 shadow-lg shadow-black/20">
-          <form onSubmit={handleSubmit} className="flex items-end gap-2 p-3">
-            <textarea
+    <footer className="chat-input-footer">
+      <div className="chat-input-container">
+        <Card className="chat-composer">
+          <form onSubmit={handleSubmit} className="chat-composer__form">
+            <Textarea
               value={input}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
-              placeholder={"Ask anything about your document[s]..."}
+              placeholder="Ask anything about your document[s]..."
               rows={1}
-              className="max-h-36 min-h-11 flex-1 resize-none bg-transparent px-2 py-3 text-sm outline-none placeholder:text-muted-foreground disabled:opacity-50"
+              className="chat-composer__textarea"
               disabled={busy}
             />
             <Button
@@ -70,7 +71,7 @@ export function ChatInput({
               disabled={!input.trim() || !fileName || busy}
               aria-label="Send message"
             >
-              <Send className="h-4 w-4" />
+              <Send className="icon icon--sm" />
             </Button>
             {busy && (
               <Button
@@ -80,16 +81,16 @@ export function ChatInput({
                 onClick={onStop}
                 aria-label="Stop generating"
               >
-                <StopCircle className="h-4 w-4" />
+                <StopCircle className="icon icon--sm" />
               </Button>
             )}
           </form>
         </Card>
-        <div className="mt-2 flex items-center justify-between px-1">
-          <p className="text-[10px] text-muted-foreground">
+        <div className="chat-input-hints">
+          <p className="text-muted text-muted--tiny">
             Enter to send · Shift + Enter for a new line
           </p>
-          <p className="text-[10px] text-muted-foreground">
+          <p className="text-muted text-muted--tiny">
             AI responses may be inaccurate. Verify important details.
           </p>
         </div>

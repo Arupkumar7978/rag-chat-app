@@ -1,7 +1,9 @@
+import { useMemo } from "react";
 import { Bot, User } from "lucide-react";
+import { Streamdown, type Components } from "streamdown";
 import type { ChatMessage } from "../types/chat";
-import { MarkdownLite } from "./MarkdownLite";
-import { MessageSources } from "./MessageSources";
+import { MessageSources, SourceCitation } from "./MessageSources";
+import { Avatar, AvatarFallback } from "./ui/avatar";
 
 type ChatMessageItemProps = {
   message: ChatMessage;
@@ -10,30 +12,54 @@ type ChatMessageItemProps = {
 // Renders a user or assistant message with the corresponding avatar and content.
 export function ChatMessageItem({ message }: ChatMessageItemProps) {
   const isUserMessage = message.role === "user";
+  // Resolves source tags to metadata for inline citations.
+  const markdownComponents = useMemo<Components>(
+    () => ({
+      source: ({ id, children }) => {
+        const sourceId = typeof id === "string" ? id : "";
+        const source = message.sources?.find(
+          (item) => item.citationId === sourceId,
+        );
+
+        return (
+          <SourceCitation
+            sourceId={sourceId}
+            source={source}
+            label={typeof children === "string" ? children : undefined}
+          />
+        );
+      },
+    }),
+    [message.sources],
+  );
 
   return (
-    <div
-      className={`flex gap-3 ${isUserMessage ? "justify-end" : "justify-start"}`}
-    >
+    <div className={`chat-message chat-message--${message.role}`}>
       {!isUserMessage && (
-        <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-primary/20 bg-primary/10 text-primary">
-          <Bot className="h-4 w-4" />
-        </div>
+        <Avatar className="message-avatar message-avatar--assistant">
+          <AvatarFallback className="message-avatar__fallback">
+            <Bot className="icon icon--sm" />
+          </AvatarFallback>
+        </Avatar>
       )}
 
-      <div
-        className={`max-w-[85%] min-w-0 ${isUserMessage ? "rounded-2xl rounded-tr-md bg-primary px-4 py-3 text-primary-foreground" : "pt-1"}`}
-      >
+      <div className={`chat-message__body chat-message__body--${message.role}`}>
         {isUserMessage ? (
-          <p className="whitespace-pre-wrap text-sm leading-6">
-            {message.content}
-          </p>
+          <p className="chat-message__text">{message.content}</p>
         ) : (
           <>
-            <MarkdownLite text={message.content} />
-            {message.streaming && (
-              <span className="ml-1 inline-block h-4 w-1 animate-pulse rounded bg-primary align-middle" />
-            )}
+            <Streamdown
+              className="markdown-content"
+              mode={message.streaming ? "streaming" : "static"}
+              isAnimating={message.streaming}
+              allowedTags={{ source: ["id"] }}
+              components={markdownComponents}
+              animated
+              caret="block"
+            >
+              {message.content}
+            </Streamdown>
+            {message.streaming && <span className="chat-message__cursor" />}
             {message.sources && message.sources.length > 0 && (
               <MessageSources sources={message.sources} />
             )}
@@ -42,9 +68,11 @@ export function ChatMessageItem({ message }: ChatMessageItemProps) {
       </div>
 
       {isUserMessage && (
-        <div className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-secondary text-muted-foreground">
-          <User className="h-4 w-4" />
-        </div>
+        <Avatar className="message-avatar message-avatar--user">
+          <AvatarFallback className="message-avatar__fallback">
+            <User className="icon icon--sm" />
+          </AvatarFallback>
+        </Avatar>
       )}
     </div>
   );
